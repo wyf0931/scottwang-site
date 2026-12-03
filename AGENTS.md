@@ -21,7 +21,7 @@ This is ScottWang's Markdown-first personal site. Keep it precise, calm, technic
 - A series is registered in `content/series/*.md` with three separate fields: `series` (the exact grouping key articles write in frontmatter), `slug` (the lowercase kebab-case URL segment, defaults to `series`), and `title`/`description` for display. Change the title there, never by renaming the key or the URL. Every series used by published content must have a registry file, or the build fails.
 - Projects live in `content/projects/*.md`; research reports live in `content/research/*.md`. Only published research reports enter public outputs.
 - Sites are curated in `content/sites/*.md` and parsed by `src/lib/content/sites.ts`; published sites appear in the `Sites` section of `/resources` and in the relevant machine-readable outputs. Sites with a GitHub repository embed the shared `GithubRepoCard`.
-- Chinese writing, rewriting, or substantial editing must use the installed `human-writing` skill before drafting. Keep the result factual, material-led, and free of generic model prose.
+- Chinese writing, rewriting, or substantial editing must use the installed `human-writing` skill before drafting. Keep the result factual, material-led, and free of generic model prose. Exception: a faithful translation the user explicitly asked to publish as a direct rendering of a single English source skips this review. It must still stay faithful to the source and free of generic model prose.
 
 ## Supported content features
 
@@ -29,7 +29,7 @@ This is ScottWang's Markdown-first personal site. Keep it precise, calm, technic
 - GFM tables are supported. Mermaid diagrams use fenced `mermaid` blocks and the controlled `MermaidDiagram` component.
 - A content file may declare `github: "owner/repo"` for compatibility and metadata caching. Do not rely on it for placement. GitHub project cards are explicitly inserted in MDX with `<GithubRepoCard repo="owner/repo" />`; the card may appear anywhere in the article body.
 - GitHub project notes are written for architecture and technology selection. Cover the business or engineering problem, the solution path, core flow, technical trade-offs, alternatives, selection boundaries, and a minimal validation example as the material allows. Do not turn them into README summaries or generic feature lists.
-- After drafting a GitHub project article, use the `human-writing` skill to review facts, source boundaries, paragraph progression, Chinese rhythm, and AI-like phrasing before publishing.
+- After drafting a GitHub project article, use the `human-writing` skill to review facts, source boundaries, paragraph progression, Chinese rhythm, and AI-like phrasing before publishing. This review is skipped only when the user explicitly asked to publish a direct translation of a single English source.
 - Comments use optional Giscus/GitHub Discussions. Umami tracking is optional and must not load without `NEXT_PUBLIC_UMAMI_WEBSITE_ID`; the footer statistics also require a public Umami share ID and stay hidden otherwise.
 
 ## Engineering guardrails
@@ -56,7 +56,7 @@ This is the fast, standard workflow for content agents. It applies to Codex, Pi,
 0. From a clean `main`, create the branch with `git switch -c content/<slug>`. Check `git status --short --branch` before writing.
 1. Research the topic according to the request. Search Wikipedia, Hacker News, Reddit, Stack Overflow, relevant blogs, and primary sources where appropriate. Record only the material needed to support the article's facts, definitions, examples, and boundaries. Do not treat forum comments as authoritative definitions.
 2. Draft the article in the correct `content/writing`, `content/notes`, or `content/thoughts` location. Unless the user specifies otherwise, use a concept-explanation style for architecture, engineering, and industry terms. The default audience is architects, programmers, experienced developers, internet practitioners, and technically curious general readers. Choose a structure that fits the material, such as Golden Circle, total-summary-total, progressive explanation, or 5W1H for news. Follow the content schema and keep drafts out of public outputs.
-3. Use the `human-writing` skill to review the draft for factual boundaries, source use, paragraph progression, Chinese rhythm, and AI-like phrasing. Fix the review findings before publishing.
+3. Use the `human-writing` skill to review the draft for factual boundaries, source use, paragraph progression, Chinese rhythm, and AI-like phrasing. Fix the review findings before publishing. Skip this step only when the user explicitly asked to publish a direct translation of a single English source; the translation must still be faithful to that source and free of generic model prose.
 4. Verify the content with `git diff --check` and the applicable content/build checks. Commit the content branch, merge it locally into `main`, and push `main` to `origin`. GitHub Actions deploys production from `main`. Delete the merged local `content/...` branch when the worktree is clean.
 
 For the current task, content agents should complete this flow in one continuous pass. Do not leave a content branch waiting for a later handoff, do not push an unreviewed branch as a substitute for publishing, and do not use the application worktree/PR process for ordinary content-only work.
