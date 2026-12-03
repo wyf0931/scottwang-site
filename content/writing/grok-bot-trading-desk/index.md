@@ -12,6 +12,8 @@ draft: false
 
 # 如何用 Grok Bot 搭建一支 AI 交易智能体团队
 
+[![Grok Bot 交易台团队总览](https://pbs.twimg.com/media/HWM-jnLasAA2gpE?format=jpg&name=medium)](https://x.com/RohOnChain/article/2117625737792585969/media/2117605031327477760)
+
 我会把这套框架完整拆开：怎么用 Grok Bot 搭一支 7×24 小时运转的 AI 交易团队——它自己研究市场、寻找策略、回测，然后自己下单执行。
 
 咱们直接开始。
@@ -22,11 +24,15 @@ draft: false
 
 时间线上正在发生一件大事，而大多数交易者还没注意到。
 
+[![用 Grok Bot 把生活自动化：一人顶层，一队 Bot 在下](https://pbs.twimg.com/media/HWLySxIbMAA7GZN?format=jpg&name=medium)](https://x.com/RohOnChain/article/2117625737792585969/media/2117521179057795072)
+
 现在的人已经在用 Grok Bot 把自己的生活整个自动化：收件箱、日历、研究、销售。创始人们用它运营整家公司。最顶上一个人，底下一队 Bot 干真正的活。每个 Bot 在云端有自己的那台电脑，登录的正是你日常用的那些工具，而且永远不退出登录。
 
 它记得你的规则，按日程干活，跟其他 Bot 互相沟通，只在需要你点头时才回来找你。
 
 ## 这就是你今天要搭的东西
+
+[![你的 AI 交易团队](https://pbs.twimg.com/media/HWMUlqobkAEkj8I?format=jpg&name=medium)](https://x.com/RohOnChain/article/2117625737792585969/media/2117558887125848065)
 
 现在，把这样一支团队从收件箱转向市场。
 
@@ -53,6 +59,8 @@ draft: false
 ## 第一部分：Grok Bot 是什么，它为什么改变 AI 交易
 
 在这之前的每一个 AI 模型或 LLM 都是一个套路。你打字，它回答，然后停。
+
+[![Grok Bot 是什么](https://pbs.twimg.com/media/HWMQrutbEAAcY-3?format=jpg&name=medium)](https://x.com/RohOnChain/article/2117625737792585969/media/2117554593253232640)
 
 它能跟你解释一笔交易，却永远没法真正盯着这笔交易。
 
@@ -83,6 +91,8 @@ X 是市场最先动的地方。CEO 在发帖，分析师在发帖，突发新�
 这支团队一个月只要 30 美元。一个初级分析师一个小时的成本都比这高。
 
 ## 第二部分：招你的 AI 交易团队
+
+[![你的 AI 交易团队](https://pbs.twimg.com/media/HWMQ9jGbwAAzTvV?format=jpg&name=medium)](https://x.com/RohOnChain/article/2117625737792585969/media/2117554899374555136)
 
 先说几乎所有人都会犯的那个错。他们只建一个 Bot，然后让它去交易：「盯着 BTC，告诉我该怎么做。」
 
@@ -238,6 +248,8 @@ Bot 天生是主动的。一段提示词是一个请求，不是一把锁。
 
 ## 第三部分：接上 TradingView、写指标、接券商
 
+[![接上 TradingView、指标和券商后的交易台](https://pbs.twimg.com/media/HWMRrv0asAAFjBO?format=jpg&name=medium)](https://x.com/RohOnChain/article/2117625737792585969/media/2117555693062631424)
+
 没有工具的团队只是一群人在群里聊天。现在我们给它眼睛、手，和一份你真能看懂的记忆。
 
 **连接一：TradingView，眼睛。**
@@ -370,6 +382,8 @@ Chief of Staff morning brief 7:30 AM ET, close report 4:30 PM ET,
 
 ### 你交易台里的一天
 
+[![交易台里的一天](https://pbs.twimg.com/media/HWMR-UMaMAEEkFN?format=jpg&name=medium)](https://x.com/RohOnChain/article/2117625737792585969/media/2117556012064583681)
+
 这是它跑起来时的样子。
 
 ```text
@@ -386,6 +400,8 @@ Chief of Staff morning brief 7:30 AM ET, close report 4:30 PM ET,
 你一次图都没打开。你读了两条消息，剩下的是交易台干的。
 
 ## 第四部分：从模拟盘到真钱，安全地走
+
+[![从模拟盘到真钱](https://pbs.twimg.com/media/HWMR23Ob0AAFxQI?format=jpg&name=medium)](https://x.com/RohOnChain/article/2117625737792585969/media/2117555884029366272)
 
 大多数 AI 交易机器人死在同一个地方：从模拟盘跳到真钱那一步。
 
@@ -481,3 +497,9 @@ Grok Bot 终于把这三样都给了你。
 一位 Chief of Staff。五位专家。TradingView 当眼睛。Alpaca 当手。日志当记忆。永不睡觉的例程。
 
 先用模拟盘搭一次。让它证明自己。然后放手让它干活。
+
+在我上一篇文章里，我拆解了怎么用 Jev 搭一套毫秒级、7×24 的 HFT 系统。这一篇给你的是围绕它运转的团队。
+
+[![How to Use Jev to Build a 24/7 HFT Trading System](https://pbs.twimg.com/media/HSkhxrzbQAImte7?format=jpg&name=medium)](https://x.com/RohOnChain)
+
+**如何用 Jev 搭建 7×24 HFT 交易系统** —— 我会拆解用 Jev 搭一套毫秒级速度、7×24 运转的 HFT 交易系统的完整框架，以及对我个人有帮助的确切资源。咱们直接开始。
