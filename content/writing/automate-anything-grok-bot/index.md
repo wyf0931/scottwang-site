@@ -65,7 +65,7 @@ draft: false
 
 一旦把目标想清楚了，就先把它描述给这个新 bot，然后让它给自己取个名字——如果你不想叫它 Potato 的话。
 
-> "Hi Potato, this is the goal I want you to be responsible for: <goal>. Pick out a name and picture for yourself based on it."
+> "Hi Potato, this is the goal I want you to be responsible for: &lt;goal&gt;. Pick out a name and picture for yourself based on it."
 
 这里有一些入门的目标可以讲给你的 bot：
 
@@ -105,7 +105,7 @@ draft: false
 
 -   你在哪里得到关于这次结果的反馈（比如客户反馈/评价、同事的反馈）
 
-> "Potato, this is how I usually do this goal myself: <process> I want you to think about how you can take this over completely from me. Before you begin, restate what you think my goal and process is in simple English so I can give you feedback and confirm it. I don't want you to start executing on this yet, let's focus on getting the process planned first."
+> "Potato, this is how I usually do this goal myself: &lt;process&gt; I want you to think about how you can take this over completely from me. Before you begin, restate what you think my goal and process is in simple English so I can give you feedback and confirm it. I don't want you to start executing on this yet, let's focus on getting the process planned first."
 
 [
 
