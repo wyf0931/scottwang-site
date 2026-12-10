@@ -33,7 +33,7 @@ Claude 在检查自己的工作、以及更长时程任务上已经变强了，�
 
 为了演示它的负面效果，我们在一个玩具级的 support-desk 基准上用了一个验证仪式。当我们注入一条仪式指令，要求 Claude Opus 5.5 在任何一次退款或升级之后再去把订单查一遍，我们看到成本上升了约 23%，原因是那些不必要的查询，而性能毫无提升（图 2）。
 
-![一个 agent loop，prompt 里的一行 double-check 增加了一次重复的订单查询。柱状图显示每张工单成本上升 23%，从没有仪式时的 1.59¢ 升到有仪式时的 1.95¢。](https://claude.dev/media/fbc53c0bfb80918044c8b98c55bfa81508b3c8929aa96e10f5ab575d0bac8a46.png)
+![一个 agent loop，prompt 里的一行 double-check 增加了一次重复的订单查询。柱状图显示每张工单成本上升 23%，从没有仪式时的 1.59¢ 升到有仪式时的 1.95¢。](/blog/unhobbling-agent-harnesses/fig1.png)
 
 *在一个 support-desk 基准上，一条要求 agent 在任何退款或升级之后再去查一遍订单的验证仪式，让全部 44 张工单的平均每张成本上升了约 23%。*
 
@@ -45,7 +45,7 @@ Claude 在检查自己的工作、以及更长时程任务上已经变强了，�
 
 在我们的 support-desk 基准上，一个检查每一次 tool call 的 reviewer 让每张工单成本上升了约 89%，而且没有提升准确率（图 3）。
 
-![一个 agent loop，一个 reviewer model 在每次 tool call 到达工具之前都检查一遍。柱状图显示每张工单成本上升 89%，从没有 reviewer 时的 1.81¢ 升到有 reviewer 时的 3.42¢。](https://claude.dev/media/4ffaa369fd941d892651004b70f10d8c18b522f423e166ba43e8d024b20b9266.png)
+![一个 agent loop，一个 reviewer model 在每次 tool call 到达工具之前都检查一遍。柱状图显示每张工单成本上升 89%，从没有 reviewer 时的 1.81¢ 升到有 reviewer 时的 3.42¢。](/blog/unhobbling-agent-harnesses/fig2.png)
 
 *在我们的 support-desk 基准上，一个检查每一次 tool call 的 reviewer model，让每张工单成本比基线 harness 平均上升了约 89%。*
 
@@ -91,7 +91,7 @@ Claude 在 context 管理上已经变强，而且[不用你说就会主动委派
 
 在我们的 support-desk 基准上，强制要求 Claude 把 fact-finding 交给一个专家（而不只是让这个专家可用），让每张工单成本上升了约 55%。这个专家自己跑了一遍查询，而 Claude 反正也常常把同一个订单再查一遍（图 6）。
 
-![一个 agent loop，prompt 里的一行 must-delegate 把工作发给一个专家 agent，专家自己跑查询，而 Claude 自己的查询也照旧进行。柱状图显示每张工单成本上升 55%，从没有强制委派时的 1.63¢ 升到有强制委派时的 2.52¢。](https://claude.dev/media/1b63d7d7ed649d4c7c889027c7753d56e502d66fd4c7e447df8554612f9aa46c.png)
+![一个 agent loop，prompt 里的一行 must-delegate 把工作发给一个专家 agent，专家自己跑查询，而 Claude 自己的查询也照旧进行。柱状图显示每张工单成本上升 55%，从没有强制委派时的 1.63¢ 升到有强制委派时的 2.52¢。](/blog/unhobbling-agent-harnesses/fig3.png)
 
 *在我们的 support-desk 基准上，一条「必须把 fact-finding 委派给专家」的强制要求，比同一个 harness 里「专家可用但不强制」的情形，让每张工单平均成本上升了约 55%。*
 
@@ -111,7 +111,7 @@ Harnesses 可以加结构来限制 Claude 的工作产出，比如一个固定�
 
 没有任何东西强制执行这个限制，但随着倒计时走低，Claude 停了下来，写下交接笔记，而没有任何东西去接手。每个班次最后五张工单里，它只解决了 41%，而 40,000-token 预算下是 100%（图 8）。
 
-![一个 agent loop，一个 6,000-token 倒计时随 tool results 一起到来，Claude 写下一张无人接手的交接笔记。柱状图显示末班工单解决率下降 59 个百分点，从 40,000-token 预算时的 100% 降到 6,000-token 预算时的 41%。](https://claude.dev/media/86ac4a3cbcd02a37894a06307736601a5238ccab6f9a39c66dbcd6bc27839c13.png)
+![一个 agent loop，一个 6,000-token 倒计时随 tool results 一起到来，Claude 写下一张无人接手的交接笔记。柱状图显示末班工单解决率下降 59 个百分点，从 40,000-token 预算时的 100% 降到 6,000-token 预算时的 41%。](/blog/unhobbling-agent-harnesses/fig4.png)
 
 *在我们的玩具 support-desk 基准上，给一个 12 张工单的班次配 6,000-token 预算，90 张末班工单里只解决了 37 张（41%），而同样配倒计时、给 40,000 tokens 时是 90 张里解决 90 张。末班指每个班次最后五张工单，共统计 18 个班次。*
 
@@ -127,7 +127,7 @@ Harnesses 可以加结构来限制 Claude 能工作多久，比如一个 timeout
 
 Claude 此后对 system prompt 的响应已经[变得更灵敏](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#tool-usage)，而且你可以用 [effort 参数](https://platform.claude.com/docs/en/build-with-claude/effort)来控制它做多少工作。强调词如今成了一种次要的、未经校准的努力信号。在我们的 support-desk 基准上，「be extra careful on every ticket（每张工单都格外小心）」让它在退款工单上额外检查了一次客户的退款历史，成本上升了约 11%（图 9）。
 
-![一个 agent loop，prompt 里的一行 be-extra-careful 增加了一次退款历史检查。柱状图显示每张工单成本上升 11%，从没有强调词时的 1.59¢ 升到有强调词时的 1.77¢。](https://claude.dev/media/51df205dfbd50998dd82112ce4bb80eca5065849fb908c0acce8e404f4d9db61.png)
+![一个 agent loop，prompt 里的一行 be-extra-careful 增加了一次退款历史检查。柱状图显示每张工单成本上升 11%，从没有强调词时的 1.59¢ 升到有强调词时的 1.77¢。](/blog/unhobbling-agent-harnesses/fig5.png)
 
 *在我们的 support-desk 基准上，一条「每张工单都格外小心」的强调词，让每张工单成本平均上升了 11%。*
 
@@ -202,7 +202,7 @@ $ claude
 
 我们在 support-desk 基准上一次一个地植入八种 anti-patterns，并对每一种运行对应的审计。平均下来，这些审计命令让每张工单成本下降了约 23%（图 10）。这些 pattern 是我们自己植入的，所以请把它当作一个示意。
 
-![两张柱状图。有 anti-patterns 时每张工单成本是 2.23 美分，审计后是 1.72 美分，下降 23%。准确率在有 anti-patterns 时是 99.1%，审计后是 99.9%，上升 0.8 个百分点。](https://claude.dev/media/ead32ed2119e1177324bddc8d671a485b83983c76fd2e916a39c7930a767d292.png)
+![两张柱状图。有 anti-patterns 时每张工单成本是 2.23 美分，审计后是 1.72 美分，下降 23%。准确率在有 anti-patterns 时是 99.1%，审计后是 99.9%，上升 0.8 个百分点。](/blog/unhobbling-agent-harnesses/fig6.png)
 
 *在我们的 support-desk 基准上，审计让每张工单成本下降了约 23%，准确率上升了约 0.8 个百分点。每根柱子是五个 prompt 和三个 harness pattern 的平均，每一个都单独植入、单独测量。*
 
