@@ -14,7 +14,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # Match the local development runtime (.nvmrc / engines floor is 22,
+          # day-to-day development runs on Node 24 LTS).
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run lint
