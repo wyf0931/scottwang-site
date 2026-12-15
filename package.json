@@ -7,7 +7,7 @@
     "predev": "node scripts/generate-public-content.mjs && node scripts/generate-github-cards.mjs && node scripts/generate-og-images.mjs",
     "dev": "next dev",
     "prebuild": "node scripts/generate-public-content.mjs && node scripts/generate-github-cards.mjs && node scripts/generate-og-images.mjs",
-    "build": "next build",
+    "build": "node scripts/build.mjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
