@@ -67,6 +67,27 @@ description: "多 agent 系统的协作模式、运行循环与职责划分。"
 
 Markdown 支持 GFM 表格和 Mermaid 图表。
 
+### 旅行作品
+
+`content/travel/<slug>.md` 登记一件已经画好的作品，正文写画记。作品本体是一页自包含的 HTML（内嵌字体和图像、自带交互），放在 `public/travel/<slug>/artwork.html`，原样发布，不要就地改动；要改请回到它的创作工程重新生成后整体覆盖。
+
+```yaml
+title: "一桥四时 · 云龙桥"
+description: "一句话摘要，出现在卡片和搜索结果里"
+date: "2025-12-15"
+place: "甘肃 · 榆中 · 兴隆山"
+artwork: "/travel/yunlong-qiao/artwork.html"
+artworkLabel: "进入四时长卷"
+cover: { src: "/travel/yunlong-qiao/cover.webp", title: "廊灯初上" }
+panorama: { src: "/travel/yunlong-qiao/panorama.webp", title: "四季合幅" }
+gallery:
+  - { src: "/travel/yunlong-qiao/01-spring-into-the-gorge.webp", title: "春风入峡", caption: "四月清晨。" }
+sources:
+  - { label: "实景参照说明", url: "https://example.com" }
+```
+
+详情页 `/travel/<slug>/` 只做入口：主按钮在新标签页打开作品，页面本身放合幅、单幅和参照来源。图片用 WebP（单幅 1536 px、质量 80，合幅 2400 px、质量 75），不要提交十几 MB 的原始 PNG——作品页里已经内嵌了原图。新增作品同时更新 `/sitemap.xml`、`/search-index.json`、`/llms.txt`，这些由 `src/lib/content/travel.ts` 的查询自动带上。
+
 ### 从 Obsidian 导入
 
 先预览，再检查生成内容：
@@ -86,6 +107,7 @@ Markdown 支持 GFM 表格和 Mermaid 图表。
 - `/writing`、`/notes`、`/thoughts`：按旧类型筛选的兼容视图
 - `/tags`、`/series`、`/archive`：标签、合集和归档
 - `/projects`、`/sites`：项目与精选站点
+- `/travel`：旅行作品，每件是一页独立的交互长卷
 
 ## 开发与发布
 
@@ -111,6 +133,7 @@ npm run build
 ## 项目结构
 
 - `content/`：Markdown/MDX 内容源
+- `public/travel/<slug>/`：旅行作品本体与图片，`artwork.html` 原样发布
 - `src/lib/content/`：解析、校验和查询
 - `src/app/`：路由和页面组合
 - `src/components/`：可复用组件

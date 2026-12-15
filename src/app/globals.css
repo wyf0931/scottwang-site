@@ -110,6 +110,42 @@ h2 { margin-bottom: 0; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.15;
 .sites-grid .site-card:hover { border-color: rgba(114, 246, 194, .55); transform: translateY(-3px); }
 .resource-empty { margin-top: 28px; color: var(--muted); font-size: .85rem; }
 .raw-link { display: inline-block; margin-top: 28px; color: var(--accent); font: .75rem ui-monospace, monospace; }
+
+/* travel exhibits: each artwork is a standalone HTML page published verbatim from
+   public/travel/<slug>/artwork.html, so these styles only frame the entry points. */
+.travel-page { padding: 100px 0; }
+.travel-page .lead { max-width: 640px; }
+.travel-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 48px; }
+.travel-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); background: var(--surface); transition: border-color 180ms ease, transform 180ms ease; }
+.travel-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); transform: translateY(-3px); }
+.travel-card figure { margin: 0; overflow: hidden; border-bottom: 1px solid var(--border); }
+.travel-card img { display: block; width: 100%; height: auto; transition: transform 600ms ease; }
+.travel-card:hover img { transform: scale(1.02); }
+.travel-card-body { display: flex; flex: 1; flex-direction: column; padding: 22px 24px 26px; }
+.travel-card h2 { margin: 18px 0 10px; font-size: 1.7rem; line-height: 1.2; letter-spacing: -.03em; }
+.travel-card-body p { color: var(--muted); font-size: .92rem; }
+.travel-card-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: auto; padding-top: 22px; color: var(--accent); font: .75rem ui-monospace, monospace; }
+.travel-detail { padding: 88px 0 110px; }
+.travel-detail-header { max-width: var(--reading-width); padding-bottom: 38px; border-bottom: 1px solid var(--border); }
+.travel-detail-header h1 { max-width: none; margin: 26px 0; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; }
+.travel-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.travel-note { margin: 14px 0 0; color: var(--faint); font: .72rem/1.6 ui-monospace, monospace; }
+.travel-hero { margin: 46px 0 0; }
+.travel-hero img, .travel-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); background: var(--surface); }
+.travel-hero figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 12px; color: var(--faint); font-size: .8rem; }
+.travel-hero figcaption span { color: var(--text); font-size: .92rem; }
+.travel-gallery { margin-top: 64px; }
+.travel-gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px 14px; margin-top: 18px; }
+.travel-figure { margin: 0; }
+.travel-figure a { display: block; }
+.travel-figure a:hover img { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.travel-figure figcaption { display: flex; flex-direction: column; gap: 3px; padding: 12px 2px 0; }
+.travel-figure figcaption span { font-size: .95rem; }
+.travel-figure figcaption small { color: var(--muted); font-size: .82rem; line-height: 1.65; }
+.travel-sources { margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--border); }
+.travel-sources ul { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.travel-sources li { color: var(--muted); font-size: .86rem; }
+.travel-more { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 56px; color: var(--accent); font: .78rem ui-monospace, monospace; }
 .archive-year { margin-top: 60px; }
 .archive-year h2 { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
 .archive-item { display: grid; grid-template-columns: 72px 1fr 80px; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--border); }
@@ -207,6 +243,9 @@ html[data-theme="dark"] [data-rehype-pretty-code-figure] code { color: var(--shi
   .content-grid { grid-template-columns: 1fr; }
   .series-pagination { grid-template-columns: 1fr; }
   .project-grid { grid-template-columns: 1fr; }
+  .travel-page { padding-top: 84px; }
+  .travel-grid, .travel-gallery-grid { grid-template-columns: 1fr; }
+  .travel-detail { padding-top: 70px; }
   .taxonomy-grid { grid-template-columns: 1fr; }
   .archive-item { grid-template-columns: 58px 1fr; }
   .archive-item small { display: none; }

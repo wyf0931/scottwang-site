@@ -83,3 +83,25 @@ test("theme toggle switches between light and dark mode", async ({ page }) => {
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
+
+test("travel opens the standalone artwork and its gallery", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Travel", exact: true }).click();
+  await expect(page).toHaveURL(/\/travel\/?$/);
+  await expect(page.locator("h1")).toHaveText("Travel");
+  await expect(page.locator(".travel-grid .travel-card")).toHaveCount(2);
+
+  await page.locator('.travel-card a[href^="/travel/yunlong-qiao"]').first().click();
+  await expect(page.locator("h1")).toContainText("云龙桥");
+  await expect(page.locator(".travel-hero img")).toBeVisible();
+  await expect(page.locator(".travel-gallery .travel-figure")).toHaveCount(5);
+  await expect(page.locator(".travel-actions a").first()).toHaveAttribute("href", "/travel/yunlong-qiao/artwork.html");
+
+  const artwork = await page.request.get("/travel/yunlong-qiao/artwork.html");
+  expect(artwork.status()).toBe(200);
+  expect(artwork.headers()["content-type"]).toContain("text/html");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".travel-gallery-grid")).toHaveCSS("grid-template-columns", /\d+px/);
+  expect(await page.locator(".travel-gallery-grid").evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(" ").length)).toBe(1);
+});

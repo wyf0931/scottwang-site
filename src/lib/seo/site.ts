@@ -7,6 +7,7 @@ export const site = {
     { href: "/", label: "Home" },
     { href: "/content", label: "Blog" },
     { href: "/projects", label: "Projects" },
+    { href: "/travel", label: "Travel" },
     { href: "https://games.wyf0931.cn", label: "Games", external: true },
     { href: "/sites", label: "Sites" },
     { href: "/about", label: "About" },
