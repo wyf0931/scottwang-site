@@ -4,7 +4,6 @@ description: "甘肃榆中兴隆山云龙桥：同一机位的四季复原，和
 date: "2025-12-15"
 place: "甘肃 · 榆中 · 兴隆山"
 period: "2025 年 12 月"
-artwork: "/travel/yunlong-qiao/artwork.html"
 artworkLabel: "进入四时长卷"
 artworkNote: "长卷是一页自带的独立网页，图像全部内嵌，整页约 24 MB，首次打开需要等一会儿。"
 cover:

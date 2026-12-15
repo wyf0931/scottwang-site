@@ -4,7 +4,6 @@ description: "四川会理古城：北街尽头的拱极楼和城河上的濯缨
 date: "2025-12-15"
 place: "四川 · 凉山 · 会理古城"
 period: "2025 年 12 月"
-artwork: "/travel/huili-chaomu/artwork.html"
 artworkLabel: "进入四景"
 artworkNote: "四景是一页自带的独立网页，图像全部内嵌，整页约 20 MB，首次打开需要等一会儿。"
 cover:

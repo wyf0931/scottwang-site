@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { getAllTravel, getTravelBySlug, travelPath, travelSlugPattern } from "@/lib/content/travel";
+import { getAllTravel, getTravelBySlug, travelArtworkPath, travelArtworkSourcePath, travelPath, travelSlugPattern } from "@/lib/content/travel";
 import { site } from "@/lib/seo/site";
 import sitemap from "@/app/sitemap";
 
@@ -18,7 +18,7 @@ describe("travel exhibits", () => {
 
   it("publishes each standalone artwork as a self-contained page", () => {
     for (const exhibit of getAllTravel()) {
-      const file = publicFile(exhibit.artwork);
+      const file = travelArtworkSourcePath(exhibit.slug);
       expect(fs.existsSync(file)).toBe(true);
       // The artwork is authored elsewhere and shipped byte-for-byte, so the only
       // contract worth asserting is that the file is really the finished piece.
@@ -27,6 +27,17 @@ describe("travel exhibits", () => {
       expect(html).toContain(exhibit.title.split(" · ")[0]);
       expect(html.length).toBeGreaterThan(1_000_000);
     }
+  });
+
+  it("serves each artwork at a route the static host can resolve", async () => {
+    // Vercel never maps a request for a `.html` path to a file, so the artwork URL
+    // must not end in `.html` and must be a prerendered route instead of a public file.
+    const urls = getAllTravel().map((exhibit) => travelArtworkPath(exhibit.slug));
+    expect(urls.filter((url) => url.endsWith(".html"))).toEqual([]);
+    expect(urls).toEqual(getAllTravel().map((exhibit) => `/travel/${exhibit.slug}/artwork.htm`));
+    const route = await import("@/app/travel/[slug]/artwork.htm/route");
+    expect(route.generateStaticParams()).toEqual(getAllTravel().map((exhibit) => ({ slug: exhibit.slug })));
+    expect(route.dynamicParams).toBe(false);
   });
 
   it("ships every image the pages reference", () => {

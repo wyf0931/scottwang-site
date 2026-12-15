@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { renderMdx } from "@/lib/content/markdown";
-import { getAllTravel, getTravelBySlug, travelPath } from "@/lib/content/travel";
+import { getAllTravel, getTravelBySlug, travelArtworkPath, travelPath } from "@/lib/content/travel";
 import { site } from "@/lib/seo/site";
 
 export const dynamicParams = false;
@@ -28,7 +28,7 @@ export default async function TravelDetailPage({ params }: { params: Promise<{ s
       <h1>{exhibit.title}</h1>
       <p className="lead">{exhibit.description}</p>
       <div className="project-meta"><span>{exhibit.place}</span><time dateTime={exhibit.date.toISOString()}>{exhibit.period ?? exhibit.date.toLocaleDateString("zh-CN")}</time></div>
-      <div className="travel-actions"><a className="button button-primary" href={exhibit.artwork} target="_blank" rel="noreferrer">{exhibit.artworkLabel} ↗</a><a className="button" href={hero.src} target="_blank" rel="noreferrer">{hero.title} ↗</a></div>
+      <div className="travel-actions"><a className="button button-primary" href={travelArtworkPath(exhibit.slug)} target="_blank" rel="noreferrer">{exhibit.artworkLabel} ↗</a><a className="button" href={hero.src} target="_blank" rel="noreferrer">{hero.title} ↗</a></div>
       {exhibit.artworkNote && <p className="travel-note">{exhibit.artworkNote}</p>}
     </header>
     <figure className="travel-hero"><Image src={hero.src} alt={hero.title} width={exhibit.panorama ? 3232 : 1536} height={exhibit.panorama ? 2460 : 1024} sizes="(max-width: 1280px) 100vw, 1180px" priority />{hero.caption && <figcaption><span>{hero.title}</span>{hero.caption}</figcaption>}</figure>
