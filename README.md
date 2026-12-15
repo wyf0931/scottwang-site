@@ -69,14 +69,15 @@ Markdown 支持 GFM 表格和 Mermaid 图表。
 
 ### 旅行作品
 
-`content/travel/<slug>.md` 登记一件已经画好的作品，正文写画记。作品本体是一页自包含的 HTML（内嵌字体和图像、自带交互），放在 `public/travel/<slug>/artwork.html`，原样发布，不要就地改动；要改请回到它的创作工程重新生成后整体覆盖。
+`content/travel/<slug>.md` 登记一件已经画好的作品，正文写画记。作品本体是一页自包含的 HTML（内嵌字体和图像、自带交互），放在 `content/travel/<slug>/artwork.html`，由 `src/app/travel/[slug]/artwork.htm/route.ts` 在构建时原样返回，不要就地改动；要改请回到它的创作工程重新生成后整体覆盖。
+
+访问地址是 `/travel/<slug>/artwork.htm`，不是 `.html`：Vercel 不会把请求的 `.html` 路径解析到静态文件（连 `/index.html` 都 404），所以作品不能放 `public/`，URL 也不能带 `.html`。`vercel.json` 里把旧的 `.html` 地址 301 到新地址。
 
 ```yaml
 title: "一桥四时 · 云龙桥"
 description: "一句话摘要，出现在卡片和搜索结果里"
 date: "2025-12-15"
 place: "甘肃 · 榆中 · 兴隆山"
-artwork: "/travel/yunlong-qiao/artwork.html"
 artworkLabel: "进入四时长卷"
 cover: { src: "/travel/yunlong-qiao/cover.webp", title: "廊灯初上" }
 panorama: { src: "/travel/yunlong-qiao/panorama.webp", title: "四季合幅" }
@@ -133,7 +134,8 @@ npm run build
 ## 项目结构
 
 - `content/`：Markdown/MDX 内容源
-- `public/travel/<slug>/`：旅行作品本体与图片，`artwork.html` 原样发布
+- `content/travel/<slug>/`：旅行作品本体，`artwork.html` 原样发布
+- `public/travel/<slug>/`：旅行作品的封面、合幅与单幅 WebP
 - `src/lib/content/`：解析、校验和查询
 - `src/app/`：路由和页面组合
 - `src/components/`：可复用组件

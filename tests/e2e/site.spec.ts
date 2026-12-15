@@ -95,9 +95,9 @@ test("travel opens the standalone artwork and its gallery", async ({ page }) => 
   await expect(page.locator("h1")).toContainText("云龙桥");
   await expect(page.locator(".travel-hero img")).toBeVisible();
   await expect(page.locator(".travel-gallery .travel-figure")).toHaveCount(5);
-  await expect(page.locator(".travel-actions a").first()).toHaveAttribute("href", "/travel/yunlong-qiao/artwork.html");
+  await expect(page.locator(".travel-actions a").first()).toHaveAttribute("href", "/travel/yunlong-qiao/artwork.htm");
 
-  const artwork = await page.request.get("/travel/yunlong-qiao/artwork.html");
+  const artwork = await page.request.get("/travel/yunlong-qiao/artwork.htm");
   expect(artwork.status()).toBe(200);
   expect(artwork.headers()["content-type"]).toContain("text/html");
 

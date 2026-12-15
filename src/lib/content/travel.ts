@@ -24,10 +24,6 @@ export const travelSchema = z.object({
   date: z.coerce.date(),
   place: z.string().min(1),
   period: z.string().min(1).optional(),
-  // The artwork is a self-contained HTML page authored outside this repository and
-  // published byte-for-byte from `public/`. This module records where it lives; it
-  // never rewrites the file, so the drawing keeps its own type, colour and motion.
-  artwork: z.string().startsWith("/").endsWith(".html", "Expected a standalone .html artwork under public/"),
   artworkLabel: z.string().min(1).default("进入作品"),
   artworkNote: z.string().min(1).optional(),
   cover: travelImageSchema,
@@ -60,4 +56,17 @@ export function getTravelBySlug(slug: string, includeDrafts = false) {
 
 export function travelPath(slug: string) {
   return `/travel/${slug}`;
+}
+
+// The artwork is a self-contained HTML page authored outside this repository. It is
+// published byte-for-byte by a route handler rather than served from `public/`: on
+// Vercel, requests for a `.html` path never resolve to a file (they fall through to
+// the app's own routing), so a public HTML page is unreachable. A prerendered route
+// at a non-`.html` path is a registered static route and is served as-is.
+export function travelArtworkSourcePath(slug: string) {
+  return path.join(CONTENT_ROOT, "travel", slug, "artwork.html");
+}
+
+export function travelArtworkPath(slug: string) {
+  return `/travel/${slug}/artwork.htm`;
 }

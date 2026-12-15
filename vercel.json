@@ -1,6 +1,26 @@
 {
   "redirects": [
     {
+      "source": "/travel/huili-chaomu/artwork.html/",
+      "destination": "/travel/huili-chaomu/artwork.htm",
+      "permanent": true
+    },
+    {
+      "source": "/travel/huili-chaomu/artwork.html",
+      "destination": "/travel/huili-chaomu/artwork.htm",
+      "permanent": true
+    },
+    {
+      "source": "/travel/yunlong-qiao/artwork.html/",
+      "destination": "/travel/yunlong-qiao/artwork.htm",
+      "permanent": true
+    },
+    {
+      "source": "/travel/yunlong-qiao/artwork.html",
+      "destination": "/travel/yunlong-qiao/artwork.htm",
+      "permanent": true
+    },
+    {
       "source": "/projects/home-shares",
       "destination": "/projects/oma-drop/",
       "permanent": true
