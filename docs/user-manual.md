@@ -393,11 +393,7 @@ Next 每次构建都会把一个新的 build id 写进每个页面，相邻两�
 
 后续 Coding Agent 接手时，先读 `AGENTS.md`。它是 Agent 的操作手册。
 
-中文写作、改稿或资源介绍优先使用 `human-writing` skill。这个 skill 已安装在当前机器。换环境后如果没有，需要从下面仓库安装。
-
-```text
-https://github.com/KKKKhazix/human-writing
-```
+中文写作、改稿和资源介绍的质量要求写在 `AGENTS.md` 的 Content rules 和内容发布流程里。仓库不再依赖外部写作 skill 或检查脚本，机器上装没装都不影响构建和发布。
 
 新增公开内容时，至少检查这些点。
 

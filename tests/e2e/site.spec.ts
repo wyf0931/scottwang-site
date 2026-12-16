@@ -70,10 +70,10 @@ test("UDP note renders the packet diagram", async ({ page }) => {
 });
 
 test("GitHub project cards can be placed inside article content", async ({ page }) => {
-  await page.goto("/notes/human-writing-skill");
+  await page.goto("/notes/curl-cffi");
   await expect(page.locator(".article-body .github-repo-card")).toBeVisible();
   await expect(page.locator(".article-body .github-repo-icon")).toBeVisible();
-  await expect(page.getByRole("link", { name: "View on GitHub ↗" })).toHaveAttribute("href", "https://github.com/KKKKhazix/human-writing");
+  await expect(page.getByRole("link", { name: "View on GitHub ↗" })).toHaveAttribute("href", "https://github.com/lexiforest/curl_cffi");
   await expect(page.locator(".article-layout > .github-repo-card")).toHaveCount(0);
 });
 
