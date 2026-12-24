@@ -4,7 +4,9 @@ description: "Cred 那篇 Agent 入门长文的中文译本：从一个新员工
 date: "2026-12-01"
 type: "writing"
 kind: "essay"
-tags: ["Agent", "LLM", "AGENTS.md", "Prompt", "Harness", "入门"]
+canonical: "https://x.com/CryptoCred/status/2127450490195837145"
+tags: ["Agent", "LLM", "AGENTS.md", "Prompt", "Harness", "入门", "翻译"]
+series: "x-essays"
 draft: false
 ---
 

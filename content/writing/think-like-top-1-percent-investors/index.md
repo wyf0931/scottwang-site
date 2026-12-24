@@ -4,7 +4,9 @@ description: "The Kobeissi Letter 那篇讲顶级投资者思维框架长文的�
 date: "2026-12-20"
 type: "writing"
 kind: "essay"
-tags: ["投资", "金融市场", "风险管理", "交易心理"]
+canonical: "https://x.com/KobeissiLetter/status/2132142721993204221"
+tags: ["投资", "金融市场", "风险管理", "交易心理", "翻译"]
+series: "x-essays"
 draft: false
 ---
 

@@ -4,7 +4,9 @@ description: "Dan Koe 那篇讲注意力生意长文的中文译本：从创作�
 date: "2026-12-16"
 type: "writing"
 kind: "essay"
+canonical: "https://x.com/thedankoe/status/2117664712532123680"
 tags: ["个人品牌", "注意力", "内容营销", "AI", "创业", "翻译"]
+series: "x-essays"
 draft: false
 ---
 

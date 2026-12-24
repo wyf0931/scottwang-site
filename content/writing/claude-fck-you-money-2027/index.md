@@ -4,7 +4,9 @@ description: "Deniz Sancar 那篇八条 AI 赚钱路线长文的中文译本：�
 date: "2026-12-24"
 type: "writing"
 kind: "essay"
+canonical: "https://x.com/densancar/status/2135043503075835908"
 tags: ["AI", "Claude", "创业", "变现", "App", "SaaS", "翻译"]
+series: "x-essays"
 draft: false
 ---
 

@@ -6,6 +6,7 @@ type: "writing"
 kind: "essay"
 canonical: "https://x.com/digiii/status/2135354696713773264"
 tags: ["2027", "心态", "自我提升", "行动", "翻译"]
+series: "x-essays"
 draft: false
 ---
 

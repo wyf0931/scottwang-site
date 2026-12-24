@@ -4,7 +4,9 @@ description: "Tuan Le 那篇讲病毒式传播长文的中文译本：从一家�
 date: "2026-11-29"
 type: "writing"
 kind: "essay"
-tags: ["叙事", "心理学", "内容营销", "短视频", "增长"]
+canonical: "https://x.com/tuanle/status/2127094045239566601"
+tags: ["叙事", "心理学", "内容营销", "短视频", "增长", "翻译"]
+series: "x-essays"
 draft: false
 ---
 

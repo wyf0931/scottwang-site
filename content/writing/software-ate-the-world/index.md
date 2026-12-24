@@ -4,7 +4,9 @@ description: "Andrew Wilkinson 那篇唱衰软件行业的长文的中文译本�
 date: "2026-11-30"
 type: "writing"
 kind: "essay"
+canonical: "https://x.com/awilkinson/status/2127434438682542350"
 tags: ["SaaS", "AI", "软件行业", "OpenAI", "Anthropic", "翻译"]
+series: "x-essays"
 draft: false
 ---
 

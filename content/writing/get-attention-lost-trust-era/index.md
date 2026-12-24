@@ -4,7 +4,9 @@ description: "Benjamin Chan 那篇讲个人品牌长文的中文译本：从 JK 
 date: "2026-11-30"
 type: "writing"
 kind: "essay"
-tags: ["个人品牌", "注意力", "内容营销", "定位", "增长"]
+canonical: "https://x.com/ItsMeBenChan/status/2127363707655348356"
+tags: ["个人品牌", "注意力", "内容营销", "定位", "增长", "翻译"]
+series: "x-essays"
 draft: false
 ---
 

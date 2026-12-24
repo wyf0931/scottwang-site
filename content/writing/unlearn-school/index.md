@@ -6,6 +6,7 @@ type: "writing"
 kind: "essay"
 canonical: "https://x.com/zarazhangrui/status/2004554163125141699"
 tags: ["学习方法", "动机", "AI", "自我提升", "翻译"]
+series: "x-essays"
 draft: false
 ---
 

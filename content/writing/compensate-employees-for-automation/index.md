@@ -11,6 +11,7 @@ tags:
   - 激励
   - 组织
   - 翻译
+series: "x-essays"
 draft: false
 ---
 

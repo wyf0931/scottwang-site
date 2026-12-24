@@ -4,7 +4,9 @@ description: "Addy Osmani 那篇《Good writing, with or without an agent》的�
 date: "2026-12-08"
 type: "writing"
 kind: "essay"
+canonical: "https://x.com/addyosmani/status/2130198795678015606"
 tags: ["写作", "AI", "Agent", "编辑", "翻译"]
+series: "x-essays"
 draft: false
 ---
 

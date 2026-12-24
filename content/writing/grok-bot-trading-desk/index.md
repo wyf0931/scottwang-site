@@ -4,7 +4,9 @@ description: "把一篇英文长文完整译成中文：用 Grok Bot 组一支�
 date: "2026-11-03"
 type: "writing"
 kind: "essay"
-tags: ["Grok Bot", "AI 交易", "多智能体", "TradingView", "MCP", "Alpaca"]
+canonical: "https://x.com/RohOnChain/status/2117625737792585969"
+tags: ["Grok Bot", "AI 交易", "多智能体", "TradingView", "MCP", "Alpaca", "翻译"]
+series: "x-essays"
 draft: false
 ---
 

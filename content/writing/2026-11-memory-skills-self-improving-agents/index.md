@@ -4,7 +4,9 @@ description: "Sergii Makarevych 那篇 2026 年 11 月论文盘点的中文译�
 date: "2026-11-29"
 type: "writing"
 kind: "essay"
-tags: ["Agent", "Memory", "Skills", "自我改进", "RSI", "Harness", "论文盘点"]
+canonical: "https://x.com/sermakarevich/status/2127100350582648896"
+tags: ["Agent", "Memory", "Skills", "自我改进", "RSI", "Harness", "论文盘点", "翻译"]
+series: "x-essays"
 draft: false
 ---
 

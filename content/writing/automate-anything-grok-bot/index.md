@@ -6,6 +6,7 @@ type: "writing"
 kind: "essay"
 canonical: "https://x.com/poteto/status/2123159537016533493"
 tags: ["Grok Bot", "AI", "自动化", "Agent", "翻译"]
+series: "x-essays"
 draft: false
 ---
 

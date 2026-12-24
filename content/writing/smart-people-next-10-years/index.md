@@ -4,7 +4,9 @@ description: "Hussain Ibarra 那篇讲 AI 时代个人品牌长文的中文译�
 date: "2026-11-30"
 type: "writing"
 kind: "essay"
-tags: ["个人品牌", "AI", "创业", "内容营销", "Newsletter"]
+canonical: "https://x.com/HussainIbarra/status/2127428280307646572"
+tags: ["个人品牌", "AI", "创业", "内容营销", "Newsletter", "翻译"]
+series: "x-essays"
 draft: false
 ---
 

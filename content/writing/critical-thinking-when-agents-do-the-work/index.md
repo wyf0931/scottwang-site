@@ -4,7 +4,9 @@ description: "Addy Osmani 那篇《当 agent 干活时，批判性思维去哪�
 date: "2026-11-03"
 type: "writing"
 kind: "essay"
+canonical: "https://x.com/addyosmani/status/2117512471930167377"
 tags: ["Agent", "批判性思维", "Claude Code", "验证", "认知债务", "翻译"]
+series: "x-essays"
 draft: false
 ---
 

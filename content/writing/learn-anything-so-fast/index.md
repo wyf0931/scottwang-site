@@ -4,7 +4,9 @@ description: "msclz 那篇讲快速学习长文的中文译本：从多邻国 41
 date: "2026-11-29"
 type: "writing"
 kind: "essay"
+canonical: "https://x.com/mscIzzz/status/2127138717294883261"
 tags: ["学习方法", "刻意练习", "反馈", "语言学习", "自我提升", "翻译"]
+series: "x-essays"
 draft: false
 ---
 
