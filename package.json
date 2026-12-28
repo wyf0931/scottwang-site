@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "import:obsidian": "node scripts/import-obsidian.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "reading-aids": "node scripts/reading-aids.mjs"
   },
   "keywords": [],
   "author": "",
