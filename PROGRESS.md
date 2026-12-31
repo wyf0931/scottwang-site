@@ -61,7 +61,7 @@ Single-writer status log. Update in place; do not append duplicates.
 - 提交 22 files，未含 `.omatelier/`、`.runtime/`、`test-results/`、`.env*`、`out/`、`.next/`、`next-env.d.ts`；凭据 grep 无命中。
 - 新增 Minor N1：`.omatelier/` 与 `research/` 未被 `.gitignore` 覆盖（`git status --short` 仍有 `??`）。
 
-## 2026-12-28 第四轮（内容回填，未发布）
+## 2026-12-28 第四轮（内容回填）→ 第五轮已发布
 
 ### 已完成
 - **18 篇 x-essays 长译文 + `how-to-become-a-marketing-engineer.md` 全部回填** `summary`（结论先行、约 90–160 字）与 `outline`（7–12 条，每条 ≤120 字），由 Hub（leader 模型）逐篇阅读原文后撰写；连同此前的 `llm-multi-agent-orchestration-survey`，`content/writing` 下现共 **19 篇**带 reading aids。
@@ -69,12 +69,20 @@ Single-writer status log. Update in place; do not append duplicates.
 - 生成方式说明：环境无任何模型凭据（`OPENAI_API_KEY` / `DEEPSEEK_API_KEY` 均未设置，`.env.local` 仅有 OIDC token），故 `scripts/reading-aids.mjs` 的在线摘要路径不可用；本次 summary 与 outline 均由 leader 模型人工撰写（用户指定「用 leader 的模型」），非脚本生成。
 
 ### 未完成
-- **发布未执行**：`feat/reading-aids` 未 push、未开 PR；18 篇内容改动留在工作区未提交；`bin/ops.sh deploy` 未运行。原因：团队 token 预算耗尽（2,719,591 / 2,000,000），发布委派被拒。
-- **`npm run build` 未在回填后运行**：schema 校验（summary ≤400、outline 3–12 × ≤120）尚未通过构建实证，仅按 spec 手写。
+- ~~发布未执行~~ → 第五轮已完成发布（见下节）。
+- ~~`npm run build` 未在回填后运行~~ → 第五轮已实证 build exit 0。
 - 回填范围仍远小于 `--all-long` 的 105 条候选：其余 86 条（40 writing 中的 23 篇 + 64 notes + 1 thought）尚无 summary/outline。
 
+## 2026-12-31 第五轮（发布上线，已完成）
+
+- 验证链：`npm run lint` / `npm run typecheck` / `npm test`（6 files / 38 tests）/ `npm run build`（1 次，exit 0，13.5s）/ `npx playwright test tests/e2e/reading-aids.spec.ts`（5 passed）。19 篇 frontmatter 全通过 Zod（summary 1–400、outline 3–12 × ≤120），无超限修正。
+- 提交：`ab04b86 content(reading-aids): 回填 19 篇长译文的 summary 与 outline`（21 files：18 篇内容 + `.gitignore`（新增 `.omatelier/`、`research/`）+ PROGRESS/QA 文档）。
+- 发布：push `feat/reading-aids` → PR #51 → merge（merge commit `f94a170`）→ Deploy to Vercel run `52894669199` success。
+- 线上核验：`/writing/llm-multi-agent-orchestration-survey/`、`/writing/how-to-1000x-your-2027/`、`/writing/software-ate-the-world/` 均 200，含 `.reading-aid-summary` 与折叠 `<details class="reading-aid reading-aid-outline">`（7 / 7 / 10 条）。
+- Issue：#47 / #48 / #49 由 PR 自动 close 并补完成评论；#50 归档于 `docs/research/` 后 close。
+
 ## Unverified / gaps
-- 内容回填仍未完成：仅 `content/writing/llm-multi-agent-orchestration-survey/index.md` 有 `summary` + `outline`；其余长译文（含 X 长文译本）无。
+- 内容回填：19 篇长译文已有 `summary` + `outline`（已发布）；其余 86 条 `--all-long` 候选尚无。
 - 在线摘要生成路径（无凭据、未外呼）、`--all-long` / `--limit` / `--type` 组合、WCAG 对比度量化、浅色/深色视觉回归、RSS/search-index/llms.txt 逐项 diff 均未验证。
-- 未 push、未开 PR；Issue #47/#48/#49 仍为 Open。
+- ~~未 push、未开 PR~~ → 已合并 PR #51 并上线；Issue #47–#50 均已 close。
 - 正文宽表格在 390px 的既有横向溢出尚未立 Issue 处理。
