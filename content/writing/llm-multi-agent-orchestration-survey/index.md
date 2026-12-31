@@ -14,6 +14,15 @@ tags:
   - 评估
 canonical: "https://www.mdpi.com/1999-5903/18/6/326"
 draft: false
+summary: "结论：多智能体编排的难点不在框架，而在先选对协调拓扑、再对齐证据等级。综述用集中式、去中心化、层次式三拓扑加一条自适应轴的分类，从状态粒度、token 成本与故障恢复对比六个主流框架，并说明 MCP 管工具、A2A 管协作并不冲突。"
+outline:
+  - "问题：多智能体把编排变成瓶颈，而部署声明普遍缺少可核验的证据等级。"
+  - "分类：集中式、去中心化、层次式三种协调拓扑，可叠加动态–自适应控制轴，展开成 3×2 网格。"
+  - "选型：LangGraph 偏状态机、CrewAI 偏角色、AutoGen 偏对话、OpenAI Agents SDK 偏 handoff，差异落在状态粒度与 token 成本。"
+  - "协议：MCP 是智能体到工具的垂直层，A2A 是智能体到智能体的水平层，ACP 并入 A2A 说明协议正在收敛。"
+  - "生产：状态管理、任务规划、错误处理、可扩展性与安全，要对着已发表基准评估，而不是对着 demo。"
+  - "证据：厂商自报数据一律标注 †，与同行评审、政府评估的测量分开看，结论才站得住。"
+  - "收束：先定协调拓扑与证据边界，再选框架和协议，最后才谈早期运营试点。"
 ---
 
 > 本文是 MDPI *Future Internet* 期刊论文《LLM-Based Multi-Agent Orchestration: A Survey of Frameworks, Communication Protocols, and Emerging Patterns》的中文翻译。原文作者为 Yiwen Zhu、Lihe Liu、Jiaqian Yang、Danding Zheng，发表于 Future Internet 2026, 18(6), 326，采用 CC BY 4.0 许可。译文保留必要的英文术语与框架名，图片已本地化。引用编号（如 [27]）与原文一致，完整参考文献见文末。

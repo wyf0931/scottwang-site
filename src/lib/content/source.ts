@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { CONTENT_ROOT } from "./paths";
-import { contentTypeSchema, defaultContentKind, frontmatterSchema, type ContentRecord, type ContentType } from "./schema";
+import { contentTypeSchema, defaultContentKind, frontmatterSchema, type ContentRecord, type ContentType, type Frontmatter } from "./schema";
 
 function contentFiles(type: ContentType) {
   const directory = path.join(CONTENT_ROOT, type);
@@ -30,10 +30,18 @@ function plainText(markdown: string) {
     .trim();
 }
 
+function parseFrontmatter(data: Record<string, unknown>, type: ContentType, file: string): Frontmatter {
+  const result = frontmatterSchema.safeParse({ ...data, type: data.type ?? type, kind: data.kind ?? defaultContentKind(type) });
+  if (result.success) return result.data;
+  const detail = result.error.issues.map((issue) => `${issue.path.join(".") || "frontmatter"}: ${issue.message}`).join("; ");
+  const relative = path.relative(process.cwd(), file);
+  throw new Error(`Invalid frontmatter in ${relative} — ${detail}`);
+}
+
 function parseFile(type: ContentType, file: string): ContentRecord {
   const raw = fs.readFileSync(file, "utf8");
   const parsed = matter(raw);
-  const data = frontmatterSchema.parse({ ...parsed.data, type: parsed.data.type ?? type, kind: parsed.data.kind ?? defaultContentKind(type) });
+  const data = parseFrontmatter(parsed.data, type, file);
   const kind = data.kind ?? defaultContentKind(type);
   const body = parsed.content.trim();
   const text = plainText(body);

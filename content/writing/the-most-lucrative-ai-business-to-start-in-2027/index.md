@@ -4,8 +4,22 @@ description: "Dan Koe 那篇讲注意力生意长文的中文译本：从创作�
 date: "2026-12-16"
 type: "writing"
 kind: "essay"
+canonical: "https://x.com/thedankoe/status/2117664712532123680"
 tags: ["个人品牌", "注意力", "内容营销", "AI", "创业", "翻译"]
+series: "x-essays"
 draft: false
+summary: "结论先行：Dan Koe 认为 2027 年最赚钱的 AI 生意是捕获注意力，有两条路：做自己的创意团队（个人品牌），或做别人的创意团队（一个人的代理公司）。文章给出品牌访谈九问、内容地图的做法，以及用「无需许可的学徒」拿下第一个客户的流程。"
+outline:
+  - "前提：注意力越来越稀缺，做内容是最赚钱的技能"
+  - "创作者经济：2027 年预计 4,800 亿美元，品牌投放 5 年涨约 3 倍"
+  - "两条路：做自己的创意团队，或做别人的创意团队"
+  - "三个岗位：品牌策略师、内容策略师、内容撰写与社媒经理"
+  - "第一步：一次 onboarding 通话，挖出客户的智识签名"
+  - "第二步：抓取最好的内容，建知识库而不是复制声音"
+  - "第二步半：新手先列 5–10 位塑造自己思想的人"
+  - "第三步：一份有调研支撑的内容地图，约 6 个月的点子"
+  - "拿第一个客户：无需许可的学徒，先免费干活再送到眼前"
+  - "提醒：这不是快速致富，需要长期练习"
 ---
 
 > 译注：本文是 Dan Koe（[@thedankoe](https://x.com/thedankoe)）2026 年 11 月 3 日发布的英文长文的中文译本，[原文链接](https://x.com/thedankoe/status/2117664712532123680)。按站内惯例，专有名词与人名（Dan Koe、Hussain Ibarra、JK Molina、Alex Hormozi、Grant Cardone、Naval、Eden、Skool、Substack、Claude、ChatGPT、GrokBot 等）保留英文原词，行文贴合原作语气。文中提到的产品、workshop、报价与数据均属原作者观点与推广内容，请自行判断。

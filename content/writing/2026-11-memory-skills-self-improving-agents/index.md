@@ -4,8 +4,22 @@ description: "Sergii Makarevych 那篇 2026 年 11 月论文盘点的中文译�
 date: "2026-11-29"
 type: "writing"
 kind: "essay"
-tags: ["Agent", "Memory", "Skills", "自我改进", "RSI", "Harness", "论文盘点"]
+canonical: "https://x.com/sermakarevich/status/2127100350582648896"
+tags: ["Agent", "Memory", "Skills", "自我改进", "RSI", "Harness", "论文盘点", "翻译"]
+series: "x-essays"
 draft: false
+summary: "结论先行：这是一份 2026 年 11 月的 18 篇 Agent 论文盘点，分 Skill、Memory、自我改进/RSI、Harness 与成本、Anthropic、OpenAI 六组，逐篇给出方法、关键数字和对 builder 的启示。主线是：验证能自动化、成果能累积、并把「为什么这些改动管用」写进记忆，比换更大的模型更能推动 Agent 自我改进。"
+outline:
+  - "盘点范围：18 篇论文，按 Skill、Memory、RSI、Harness 与成本分组"
+  - "Skill 优化：先让它跑通再压缩，让每一轮更短更便宜"
+  - "可验证的自我改进：验证自动化、成果累积，规模化才成立"
+  - "Harness 需要记忆：带上「为什么这些改动管用」的笔记能跨数据集迁移"
+  - "记忆自组织：Agent 自己写总结，但必须链回不可改的原始交互"
+  - "长上下文先改 harness：不训练就能把 8B 模型抬高约 64 分"
+  - "安全自我修改：先算新弄坏了什么，再看任务分"
+  - "涌现的学习流程：不给指令，强模型也会自己发明练习和 A/B 对比"
+  - "研究基础设施：量化配方要每个模型各搜一遍，活分叉沙箱拆掉并行门槛"
+  - "一个警示：仅靠风格训练就能削弱思维链监视器"
 ---
 
 > 译注：本文是 Sergii Makarevych（[@sermakarevich](https://x.com/sermakarevich)）2026 年 11 月 29 日发布的英文长文的中文译本，[原文链接](https://x.com/sermakarevich/status/2127100350582648896)。按站内惯例，专业术语（Skill、Harness、RSI、CoT、PTQ 等）保留英文原词，行文贴合原作语气。文中提到的模型、评测数字与判断均属原作者观点，请自行判断。

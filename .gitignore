@@ -17,3 +17,5 @@ public/og/
 .generated
 .playwright-cli/
 .superpowers/
+.omatelier/
+research/

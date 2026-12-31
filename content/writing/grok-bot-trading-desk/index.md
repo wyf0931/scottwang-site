@@ -4,8 +4,22 @@ description: "把一篇英文长文完整译成中文：用 Grok Bot 组一支�
 date: "2026-11-03"
 type: "writing"
 kind: "essay"
-tags: ["Grok Bot", "AI 交易", "多智能体", "TradingView", "MCP", "Alpaca"]
+canonical: "https://x.com/RohOnChain/status/2117625737792585969"
+tags: ["Grok Bot", "AI 交易", "多智能体", "TradingView", "MCP", "Alpaca", "翻译"]
+series: "x-essays"
 draft: false
+summary: "结论先行：这是一份从零搭建 AI 交易台的完整教程：用一位 Chief of Staff 带 Scout、Chart Analyst、Strategist、Risk Officer、Trader 五个 Bot，接上 TradingView、Alpaca 与日志，再按五级台阶从模拟盘爬到实盘。作者同时列清这套系统能做什么、做不到什么。"
+outline:
+  - "目标：用 Grok Bot 搭一支 7×24 研究市场、回测并下单的 AI 交易台"
+  - "六个角色：Chief of Staff 管 Scout、Chart Analyst、Strategist、Risk Officer、Trader"
+  - "先写规则手册：市场、资金、风险、禁投清单与交接格式"
+  - "工具链：TradingView 读图表，Bot 自写 Pine Script 指标，Alpaca 下单"
+  - "权限收紧：只有 Trader 能碰下单工具，其余角色只读"
+  - "7×24 例程：盘前扫描、每小时评分、夜间回测、收盘报告"
+  - "从模拟盘到实盘：五级台阶，先模拟两周再上真钱"
+  - "熔断与复盘：日亏 2% 或连亏三笔就暂停，每周日复盘一次"
+  - "五个会搞砸的做法：一个 Bot 全包、规则只在提示词、没日志、第一天实盘、盲信回测"
+  - "诚实契约：能做的事与明确做不到的事各一份清单"
 ---
 
 > 译注：本文是 Roan（[@RohOnChain](https://x.com/RohOnChain)）2026 年 11 月 3 日发布的英文长文的中文译本，[原文链接](https://x.com/RohOnChain/status/2117625737792585969)。为贴合站内风格，正文语气做了口语化处理，专业术语（MCP、Pine Script、RSI、限价单等）保留英文原词。文中涉及的产品、收益与风险描述均属原作者观点，请自行判断。

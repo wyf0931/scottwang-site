@@ -157,6 +157,20 @@ h2 { margin-bottom: 0; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.15;
 .article-description { color: var(--muted); font-size: 1.1rem; }
 .article-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; color: var(--faint); font: 0.72rem ui-monospace, monospace; }
 .article-meta a { color: var(--accent); }
+/* reading aids: summary + collapsible outline, between header and body */
+.reading-aid { min-width: 0; padding: 15px 18px; border-left: 2px solid var(--accent); background: color-mix(in srgb, var(--code) 72%, transparent); overflow-wrap: anywhere; }
+.reading-aid-summary { margin-top: 32px; }
+.reading-aid-outline { margin-top: 10px; }
+.reading-aid-label { margin: 0; color: var(--accent); font: 0.68rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.14em; }
+.reading-aid-text { margin: 10px 0 0; color: var(--text); font-size: 0.97rem; line-height: 1.75; }
+.reading-aid-toggle { display: flex; align-items: center; gap: 8px; color: var(--muted); cursor: pointer; list-style: none; }
+.reading-aid-toggle::-webkit-details-marker { display: none; }
+.reading-aid-toggle::after { content: "+"; color: var(--accent); font-size: 0.8rem; }
+.reading-aid-outline[open] > .reading-aid-toggle::after { content: "\2212"; }
+.reading-aid-toggle:hover { color: var(--text); }
+.reading-aid-list { margin: 14px 0 0; padding-left: 1.5em; color: var(--muted); font-size: 0.94rem; line-height: 1.7; }
+.reading-aid-list li { margin: 6px 0; padding-left: 2px; }
+.reading-aid-list li::marker { color: var(--accent); }
 .article-body { max-width: var(--reading-width); padding-top: 42px; font-size: 1.05rem; }
 .article-body h2, .article-body h3 { margin: 2.5em 0 0.65em; letter-spacing: -0.035em; }
 .article-body h2 { font-size: 1.65rem; line-height: 1.25; }

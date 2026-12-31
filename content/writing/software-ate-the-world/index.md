@@ -4,8 +4,22 @@ description: "Andrew Wilkinson 那篇唱衰软件行业的长文的中文译本�
 date: "2026-11-30"
 type: "writing"
 kind: "essay"
+canonical: "https://x.com/awilkinson/status/2127434438682542350"
 tags: ["SaaS", "AI", "软件行业", "OpenAI", "Anthropic", "翻译"]
+series: "x-essays"
 draft: false
+summary: "结论先行：一位做了二十年软件生意的投资人认为，SaaS 作为一门生意的黄金时代结束了。他列举 Stack Overflow、Chegg、Jasper、Notion Mail 等案例，说明模型正在上游吃掉功能、按席位定价在崩塌、专注不再是护城河；软件不会消失，但会像铝箔纸一样变成薄利润商品。"
+outline:
+  - "判断：软件不会消失，但利润率、护城河和做软件的人正在被杀死"
+  - "残骸：两年来被一次模型更新抹平的产品与市值"
+  - "十天克隆 Adobe：一个人用 Claude 重做七款旗舰应用"
+  - "真正的威胁不是开源克隆，而是模型在上游拦截意图"
+  - "推演：从零重建一个 Excel 的时间会从 50 小时压到几秒"
+  - "专注不再是护城河：机会成本消失，模型能同时做一万个利基"
+  - "按席位定价内爆：五个 agent 干完三十人的活"
+  - "「Agent API」的妄想：agent 只会去最便宜的大宗供应商"
+  - "类比：软件正在变成铝箔纸，工匠消失但铝业更大"
+  - "谁能活下来：手握廉价算力、规模，或真实世界资产的生意"
 ---
 
 > 译注：本文是 Andrew Wilkinson（[@awilkinson](https://x.com/awilkinson)）2026 年 11 月 30 日发布的英文长文的中文译本，[原文链接](https://x.com/awilkinson/status/2127434438682542350)。按站内惯例，专业术语与产品名（SaaS、vibe coding、Claude Code、Codex、Artifacts 等）保留英文原词，行文贴合原作语气。文中涉及的公司、产品与数据均为原作者观点与其成文时的情况，请自行判断。

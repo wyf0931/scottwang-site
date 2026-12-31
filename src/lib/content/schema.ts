@@ -25,6 +25,9 @@ export const frontmatterSchema = z.object({
   featured: z.boolean().default(false),
   cover: z.string().optional(),
   canonical: z.string().url().optional(),
+  // Reading aids: a standalone conclusion paragraph and a plain-text reading map.
+  summary: z.string().min(1).max(400).optional(),
+  outline: z.array(z.string().min(1).max(120)).min(3).max(12).optional(),
 });
 
 export type Frontmatter = z.infer<typeof frontmatterSchema>;

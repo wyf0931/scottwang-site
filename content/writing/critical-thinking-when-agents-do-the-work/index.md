@@ -4,8 +4,22 @@ description: "Addy Osmani 那篇《当 agent 干活时，批判性思维去哪�
 date: "2026-11-03"
 type: "writing"
 kind: "essay"
+canonical: "https://x.com/addyosmani/status/2117512471930167377"
 tags: ["Agent", "批判性思维", "Claude Code", "验证", "认知债务", "翻译"]
+series: "x-essays"
 draft: false
+summary: "结论先行：作者不反对 agentic workflows，但提醒它们会悄悄把认知卸载变成认知投降。文章给出可操作的对策：先写假设再提问、把验证变成习惯、真正读 agent 的产出并让它列出替你做的决定，以及一条底线——问责无法外包给模型。"
+outline:
+  - "一条光谱：认知卸载、延迟、认知投降，滑下去时几乎察觉不到"
+  - "代价：认知债务与理解债务，代码看起来一尘不染却没人懂了"
+  - "按代价分：低风险可完全委托，高风险把推理留在自己手里"
+  - "自问清单：先写假设、要一次盲点扫描、让另一个模型论证反方"
+  - "验证习惯：先定义什么叫已验证，绿色的勾只证明了一件事"
+  - "读产出：把 diff 当陌生人写的，让它列出做过哪些决定和假设"
+  - "编排税：产出多到自己都站不住脚时，就不是 review 了"
+  - "质量进质量出：prompt 是理解程度的映射，意图债务没人能替你还"
+  - "底线：你可以卸载工作，但卸载不掉问责"
+  - "日常做法：每周做一件不用 agent 的校准练习，记下已不再做的事"
 ---
 
 > 译注：本文是 Addy Osmani（[@addyosmani](https://x.com/addyosmani)）2026 年 11 月 3 日发布的英文长文的中文译本，[原文链接](https://x.com/addyosmani/status/2117512471930167377)。按站内惯例，专业术语与产品名（agent、Claude Code、end-to-end 测试、property test、diff、PR、hook、config 等）保留英文原词，行文贴合原作语气。文中提到的产品、研究与数据均为原作者观点与其成文时的情况，请自行判断。
