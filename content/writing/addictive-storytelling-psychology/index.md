@@ -8,6 +8,15 @@ canonical: "https://x.com/tuanle/status/2127094045239566601"
 tags: ["叙事", "心理学", "内容营销", "短视频", "增长", "翻译"]
 series: "x-essays"
 draft: false
+summary: "结论先行：病毒视频的关键不是拍得好看，而是让大脑走过 5 步——停住、留住、共情、收尾、转发。作者用厨师视频、Buldak 速食面、Stan 等案例，把格式借用、信息缺口、叙事传输、契诃夫之枪、社交货币这些研究落成可执行的剪辑规则。"
+outline:
+  - "起点：漂亮视频只有两三百播放，换一个已被验证的格式后破百万"
+  - "1 停住：借熟悉格式，再打破观众的预测"
+  - "2 留住：前 2 秒打开一个问题，并交代地点、人物与可信度"
+  - "3 共情：让人进入故事，把内容写成观众的生活而非产品功能"
+  - "4 收尾：每个画面都给新信息，节拍只用「但是」或「因此」连接"
+  - "5 转发：一句话能复述，情绪够强，让分享者显得有品味"
+  - "带走：用 5 个步骤把下一条视频过一遍"
 ---
 
 > 译注：本文是 Tuan Le（[@tuanle](https://x.com/tuanle)）2026 年 11 月 29 日发布的英文长文的中文译本，[原文链接](https://x.com/tuanle/status/2127094045239566601)。按站内惯例，专有名词与人名（Robert Zajonc、Will Storr、Buldak、Stan、John Hu、AG1、Anton Chekhov、Trey Parker、Matt Stone、Kurt Vonnegut、Jonah Berger、Katherine Milkman、TikTok、Food Network、South Park、Wharton、New York Times 等）保留英文原词，行文贴合原作语气。文中提到的产品、数据与观点均属原作者，请自行判断。

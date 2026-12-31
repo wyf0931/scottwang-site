@@ -8,6 +8,20 @@ canonical: "https://x.com/densancar/status/2135043503075835908"
 tags: ["AI", "Claude", "创业", "变现", "App", "SaaS", "翻译"]
 series: "x-essays"
 draft: false
+summary: "结论先行：一位不会写代码的 24 岁创始人用 Claude 在 8 个月里做出约 51 万美元营收，并把方法拆成八条路线：卖代码、TikTok Shop 联盟、Dropshipping、自由职业、数字营销、发内容、做 App、做软件。每条都给出营收、起步步骤、可直接粘进 Claude 的 prompt 和要避开的坑，最后提醒多数数字是几个月积累而非速成。"
+outline:
+  - "作者战绩：4 月以来 514,453.62 美元，八条路线每条都赚到钱"
+  - "通用用法：把全文粘进 Claude，让它先问 5 个问题再替你挑路线"
+  - "8 卖代码：把付费工具重做成精装版，一次性卖源码（首单 97 美元）"
+  - "7 AI TikTok Shop：用 Virlo 找爆款视频，改写成手机能拍的脚本"
+  - "6 Dropshipping：把商品页写给 LLM 看，不跑广告也能出单"
+  - "5 自由职业：只投客户平均时薪高于你底线的 Upwork 单子"
+  - "4 数字营销：用按业绩分成代替月费，降低开口门槛"
+  - "3 发内容：AI 出点子写脚本，人来录，AI 剪辑分发"
+  - "2 App：痛点与自带传播性两个测试，利润率 95% 到 99%"
+  - "1 软件：要有 API 与 MCP、与模型互补、拥有模型做不到的东西"
+  - "怎么选：按受众、时间、现金、耐心四个条件对号入座"
+  - "会翻车的地方：大多数帖子不会爆，营收都是几个月攒出来的"
 ---
 
 > 译注：本文是 Deniz Sancar（[@densancar](https://x.com/densancar)）2026 年 12 月 21 日发布的英文长文的中文译本，[原文链接](https://x.com/densancar/status/2135043503075835908)。按站内惯例，专有名词与产品名（Deniz Sancar、Claude、Claude Code、ChatGPT、Cursor、Stripe、Upwork、Virlo、Yarigai、Skool、Loom、Calendly、ManyChat、DocuSign、AdSense、TikTok Shop、Dropshipping、SaaS、MCP、API 等）保留英文原词，行文贴合原作语气（含其粗口与情绪化表达）。文中的营收数据、报价与产品推荐均属原作者观点与其推广内容，请自行判断。文中的 prompt 已译为中文，方括号里的占位符保留原样。

@@ -8,6 +8,17 @@ canonical: "https://x.com/CryptoCred/status/2127450490195837145"
 tags: ["Agent", "LLM", "AGENTS.md", "Prompt", "Harness", "入门", "翻译"]
 series: "x-essays"
 draft: false
+summary: "结论先行：把 AI Agent 当成一位聪明但毫无背景的新员工——给它一张桌子、一本员工手册（AGENTS.md）、工具连接器、权限边界和清楚的上下文，它才能交出好活。作者逐条讲清付费订阅、推理强度、harness 与上下文卫生，并附一段可直接粘贴的 Kickoff Prompt。"
+outline:
+  - "前提：提示词不再是瓶颈，环境与上下文才是"
+  - "类比：LLM 像没有背景的新员工，需要指示、工具与入职"
+  - "付费与推理强度：从 Medium 起步，别用 Max"
+  - "Harness：包着模型的桌面应用，让它能在本机干活"
+  - "工作台四件套：领域文件夹、AGENTS.md、连接器、权限"
+  - "权限按可逆性划分：文件夹内自主，对外动作必须确认"
+  - "上下文卫生：一条线只干一个任务，反馈写回 AGENTS.md"
+  - "Kickoff Prompt：先访谈、再给蓝图、最后搭文件"
+  - "收尾：做到这步就走完约 80%，剩下的留待以后"
 ---
 
 > 译注：本文是 Cred（[@CryptoCred](https://x.com/CryptoCred)）2026 年 11 月 30 日发布的英文长文的中文译本，[原文链接](https://x.com/CryptoCred/status/2127450490195837145)。按站内惯例，专业术语（AGENTS.md、Harness、Reasoning effort、MCP、连接器等）保留英文原词，行文贴合原作语气。文中提到的产品、订阅与设置均属原作者观点，请自行判断。

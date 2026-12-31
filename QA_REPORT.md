@@ -1,5 +1,33 @@
 # QA_REPORT — Reading Aids（Summary Block + 可折叠 Outline Block）
 
+## 第二轮复验（smoke，2026-12-28）
+
+- mode: **smoke**（只读源码 + 临时副本实跑；只改本报告）
+- 分支 / HEAD：`feat/reading-aids` @ `2d75fea7e95200639666ffe33c1ac454bd94cfd3`（`feat(reading-aids): add summary and collapsible outline blocks`）
+- 复验范围：B1 / T1 / M1 / M2 + 回归单测 + 提交状态；未重审其余链路
+
+### 结论：**B1 已关闭（PASS），T1 已关闭（PASS）**；M1、M2 已关闭；无新增 Blocker/Major。
+
+| 检查项 | 结果 | 证据（命令 + 关键输出） |
+| --- | --- | --- |
+| B1 `withFrontmatterBlock` 插入点（LF） | **PASS** | 临时工作区（`$TMPDIR` 副本）实跑 `node scripts/reading-aids.mjs --slug sample-lf --offline`（非 dry-run）→ `wrote content/writing/sample-lf/index.md (outline, 3 outline items)`；gray-matter 解析：`data.outline = ["第一节","第二节","第三节"]`，`keys = title/description/date/type/draft/outline`，`content === 原文 content`（byte-identical），`beforeClosingHasOutline=true`、`afterClosingHasOutline=false`、`bodyHasOutline=false` |
+| B1 CRLF 文件 | **PASS** | 同一副本 CRLF 变体：`crlfPure=true`（无裸 LF），`contentIdentical=true`，`outline` 落在闭合 `---` 之前；输出 `wrote … (outline, 3 outline items)` |
+| 回归单测 | **PASS** | `tests/reading-aids-script.test.ts` 存在（1 test，覆盖 LF / CRLF / 无尾换行 + 字段顺序 + 正文一致）；`npm test` → **6 files / 38 tests passed**（较上轮 37 增 1） |
+| T1 390px 断言收窄 | **PASS** | `tests/e2e/reading-aids.spec.ts:39-60` 已改为量测 `.reading-aid`（断言 `blocks.length===2`、`scrollWidth - clientWidth <= 1`、`right <= 391`），不再量测 `document`；`npx playwright test tests/e2e/reading-aids.spec.ts` → **5 passed (9.8s)** |
+| M1 summary 不再 trim 后渲染 | **PASS** | `src/components/content/ArticleLayout.tsx:12`：`entry.summary && entry.summary.trim().length > 0 ? entry.summary : undefined`（仅用 trim 判空，原值传入） |
+| M2 Issue 02 与 spec 对齐 | **PASS** | `docs/issues/02-outline-block.md:15,16,26,44` 与 `docs/superpowers/specs/2026-12-28-reading-aids-design.md:35,53` 一致：`string[]`、`min(3).max(12)`、单条 ≤120、「文章脉络 · N 条」；390px 验收已注明「reading aids 自身不横向溢出（正文宽表格另立 Issue）」 |
+| 全链路命令（smoke 复用） | **PASS** | `npm run lint` / `npm run typecheck` / `npm test` 合并日志 exit 0；`npm run build` **仅 1 次** exit 0（改写 `next-env.d.ts` 已 `git checkout --` 复原，当前 `git status` 无该文件改动） |
+| 提交状态 | **PASS（附 Minor）** | `git log -1 --oneline` = `2d75fea feat(reading-aids): add summary and collapsible outline blocks`；提交 22 files（含 `tests/reading-aids-script.test.ts`）；`git show --name-only` 不含 `.omatelier/`、`.runtime/`、`test-results/`、`.env*`、`out/`、`.next/`、`next-env.d.ts`；`git show HEAD \| grep -iE 'sk-[A-Za-z0-9]{10,}\|api_key=\|secret=\|token='` → 无命中（仅 `process.env.*` 读取变量名）；`git status --short` 仅剩 `?? .omatelier/`、`?? research/`（均非本功能产物；但未被 `.gitignore` 覆盖，见 Minor N1） |
+
+### 新增 Minor（不阻断）
+- **N1** 未跟踪目录 `.omatelier/`（`project-usage.json`）与 `research/`（`dspy-mipro-gepa/`）仍在 `git status --short` 中且未被 `.gitignore` 覆盖；建议由 Hub 决定纳入 `.gitignore` 或清理。
+- **N2** 本次复验未重跑「在线摘要生成」「`--all-long` / `--limit` / `--type`」「主题对比度」等上轮 UNVERIFIED 项，仍维持 **UNVERIFIED**。
+
+### 本轮 UNVERIFIED（沿用上轮，未扩大范围）
+在线摘要生成（无凭据、不向外网请求）、WCAG 对比度量化、浅色/深色视觉回归、`--all-long`/`--limit`/`--type` 组合、RSS/search-index/llms.txt 逐项 diff。
+
+---
+
 - mode: **full**（独立复核，未修改任何源码/内容；只写本报告）
 - 日期：2026-12-28
 - 分支 / HEAD：`feat/reading-aids` @ `fb20228159fd8c3eb74c05709fb201e41351fb11`
