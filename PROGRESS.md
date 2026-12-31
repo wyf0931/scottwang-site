@@ -13,12 +13,14 @@ Single-writer status log. Update in place; do not append duplicates.
 | 2 | 调研 + Issue 创建 | coder | DONE | `docs/research/2026-12-28-reading-aids-research.md`；GitHub #47–#50 |
 | 3 | 设计规格 | Hub | DONE | `docs/superpowers/specs/2026-12-28-reading-aids-design.md` |
 | 4 | 实现（schema / UI / 脚本 / 测试） | coder | DONE（已提交） | commit `2d75fea`，分支 `feat/reading-aids` |
-| 5 | 内容回填（长译文 summary + outline） | coder | PARTIAL | 仅 `content/writing/llm-multi-agent-orchestration-survey/index.md` 已回填；其余长译文未回填 |
+| 5 | 内容回填（长译文 summary + outline） | Hub（撰写）/ coder（提交） | DONE（19 篇） | commit `ab04b86`（21 files）；`QA_REPORT.md` 第三轮扫描 19 篇合规、违规 0 |
 | 6 | 第一轮独立验证（full） | QA & Eval Engineer | FAIL（已修复） | `QA_REPORT.md` 下节：Blocker B1 + Major T1 |
 | 7 | 修复 B1 / T1 / M1 / M2 并提交 | coder | DONE | commit `2d75fea`（22 files）；`scripts/reading-aids.mjs`、`tests/e2e/reading-aids.spec.ts`、`src/components/content/ArticleLayout.tsx`、`docs/issues/02-outline-block.md`、新增 `tests/reading-aids-script.test.ts` |
 | 8 | 第二轮独立复验（smoke） | QA & Eval Engineer | PASS | `QA_REPORT.md` 顶部「第二轮复验」：B1/T1/M1/M2 全部关闭 |
-| 9 | 内容回填（剩余长译文） | coder | BLOCKED | 团队 token 预算耗尽（2,079,084 / 2,000,000），未派活 |
-| 10 | 收尾 / 汇报 / 成本 | Hub | DONE（降级） | 本文件 |
+| 9 | 内容回填（剩余长译文） | coder | DONE（19 篇，第五轮提交） | commit `ab04b86` |
+| 10 | 发布上线（push → PR #51 → merge → Vercel） | coder | DONE | merge `f94a170`；run `52894669199` success；线上 3 篇核验 200 且含 summary + 折叠 `<details>` |
+| 11 | Issue #47–#50 关闭 | coder | DONE | `gh issue view` 全部 CLOSED |
+| 12 | 发布后独立复验（smoke） | QA & Eval Engineer | PASS | `QA_REPORT.md` 顶部「第三轮复验」：Git / schema / 线上页面 / 空态 / Issue / 部署 全 PASS |
 
 ## Verified facts
 - 文章详情页由 `src/components/content/ArticleLayout.tsx` 组合：header → Summary → Outline → body → tags → series pagination → comments。
@@ -81,8 +83,13 @@ Single-writer status log. Update in place; do not append duplicates.
 - 线上核验：`/writing/llm-multi-agent-orchestration-survey/`、`/writing/how-to-1000x-your-2027/`、`/writing/software-ate-the-world/` 均 200，含 `.reading-aid-summary` 与折叠 `<details class="reading-aid reading-aid-outline">`（7 / 7 / 10 条）。
 - Issue：#47 / #48 / #49 由 PR 自动 close 并补完成评论；#50 归档于 `docs/research/` 后 close。
 
+## 2026-12-31 第六轮（发布后独立复验，PASS）
+
+- QA & Eval Engineer（smoke，只读）：Git 状态 `main...origin/main = 0 0`、`git status --short` 空（仅 QA 自己改的 `QA_REPORT.md`）；`ab04b86` 21 文件无禁止路径；19 篇 frontmatter 合规（违规 0，summary 最长 179 字符）；线上 `https://wyf0931.cn` 3 篇回填页 200、`<details class="reading-aid reading-aid-outline">` 无 `open`、outline 内 `<a href>` = 0；3 个未回填页 `reading-aid` 计数 0；Issue #47–#50 全部 CLOSED；部署 run `52894669199` success，docs 触发的 `52895882864` 当时 in_progress。
+- 新增缺陷 0。本轮收尾：提交 `QA_REPORT.md` 与 `PROGRESS.md` 的文档改动并 push。
+
 ## Unverified / gaps
-- 内容回填：19 篇长译文已有 `summary` + `outline`（已发布）；其余 86 条 `--all-long` 候选尚无。
+- 内容回填：19 篇长译文已有 `summary` + `outline`（已发布）；其余 86 条 `--all-long` 候选尚无（后续可用 `scripts/reading-aids.mjs --all-long --offline` 批量产出 outline，summary 仍需模型撰写）。
 - 在线摘要生成路径（无凭据、未外呼）、`--all-long` / `--limit` / `--type` 组合、WCAG 对比度量化、浅色/深色视觉回归、RSS/search-index/llms.txt 逐项 diff 均未验证。
 - ~~未 push、未开 PR~~ → 已合并 PR #51 并上线；Issue #47–#50 均已 close。
 - 正文宽表格在 390px 的既有横向溢出尚未立 Issue 处理。

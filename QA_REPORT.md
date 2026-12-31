@@ -1,5 +1,30 @@
 # QA_REPORT — Reading Aids（Summary Block + 可折叠 Outline Block）
 
+## 第三轮复验（发布后 smoke，2026-12-31）
+
+- mode: **smoke**（只读复验；仅在本报告顶部追加本节，未改代码/内容，未跑 `npm run build`）
+- 复验对象：`feat/reading-aids` → PR #51 → `main`（merge `f94a170`）+ 本地 `28c1f48`（docs/progress）
+- 生产域名：`https://wyf0931.cn`（来自 `docs/user-manual.md:371,390`、`.github/workflows/deploy.yml:36`、`src/lib/seo/site.ts:5`）
+
+### 结论：**PASS**（发布后 smoke 全项通过；1 项环境性 UNVERIFIED + 1 项进行中，见下）
+
+| 检查项 | 结果 | 证据（命令 + 关键输出） |
+| --- | --- | --- |
+| 1. Git 状态 | **PASS** | `git branch --show-current` = `main`；`git status --short` 为空（无未提交改动）；`git log -3 --oneline` = `28c1f48 docs(progress): 记录第五轮发布上线…` / `f94a170 Merge pull request #51 …` / `ab04b86 content(reading-aids): 回填 19 篇长译文的 summary 与 outline`；`git rev-list --left-right --count main...origin/main` = `0 0`（本地与远端一致，`28c1f48…`）；`git show --name-only ab04b86` = **21 files**（19 篇 `content/writing/…` + `.gitignore` + `PROGRESS.md` + `QA_REPORT.md`），`grep -E '^(\.omatelier/\|research/\|\.env\|\.next/\|out/\|test-results/)'` → **NONE_FORBIDDEN** |
+| 2. 内容 schema 一致性 | **PASS** | node 扫描 `content/writing/`（41 个条目：40 目录 + 1 平铺 `.md`）：**19 篇**带 `summary`（其中 `how-to-become-a-marketing-engineer.md` 为平铺文件），**22 篇**未回填；`violations: 0`——summary 全部 1 行引号标量、最长 **179** 字符（≤400）；outline 全部 **3–12** 条、单条均 **≤120** 字符；无 block scalar summary |
+| 3. 线上已回填页面 | **PASS** | `curl -L`：`/writing/llm-multi-agent-orchestration-survey/` HTTP **200**（435,046 B，outline 7 条）、`/writing/software-ate-the-world/` HTTP **200**（outline 10 条）、`/writing/how-to-become-a-marketing-engineer/` HTTP **200**（outline 12 条）；三者均含 `reading-aid reading-aid-summary` 与 `<details class="reading-aid reading-aid-outline">`（**无 `open` 属性**，默认折叠）、details 内 `<a href>` 计数 **0**；summary 文本与 frontmatter 逐字比对 **True**（`software-ate-the-world` len 145、`how-to-1000x-your-2027` len 113） |
+| 3b. 线上未回填页面（空态） | **PASS** | `/writing/acorn/` HTTP 200、`reading-aid` 出现次数 **0**；`/notes/5w2h/`、`/notes/a2a-protocol/` 均 HTTP 200、`reading-aid` 计数 **0**（空态不渲染） |
+| 4. Issue 状态 | **PASS** | `gh issue view 47/48/49/50 --json state` → 4 条均 **CLOSED**（47 常显 Summary Block / 48 可折叠 Outline Block / 49 离线脚本与内容回填 / 50 调研与设计决策） |
+| 5. 生产部署状态 | **PASS（附进行中项）** | `gh run list --limit 5`：`52894669199` **completed success**（Deploy to Vercel，`main`，`Merge pull request #51`，8m57s）；`52894657472` CI success（PR）；最新 `52895882864`（`docs(progress)` 提交触发）当前 **in_progress**（非失败，属正常排队，不构成回归） |
+
+### 本轮 UNVERIFIED
+- Vercel 控制台内的部署详情 / 域名绑定 / 构建日志未直接查看（仅经 `gh run list` 间接确认 success）；如需以 Vercel 面板为准，请由 Hub 侧确认。
+- 未复测上轮已列的长期项：在线摘要生成（无凭据）、WCAG 对比度量化、浅色/深色视觉回归、RSS/search-index/llms.txt 逐项 diff。
+
+### 未发现新增缺陷（Proven-Findings：本轮 0 条 Blocker/Major/Minor）
+
+---
+
 ## 第二轮复验（smoke，2026-12-28）
 
 - mode: **smoke**（只读源码 + 临时副本实跑；只改本报告）
